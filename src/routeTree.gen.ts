@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as VaultRouteImport } from './routes/vault'
+import { Route as UrbanRouteImport } from './routes/urban'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as ProfileRouteImport } from './routes/profile'
@@ -17,10 +18,21 @@ import { Route as DocumentsRouteImport } from './routes/documents'
 import { Route as BrowserRouteImport } from './routes/browser'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as UrbanSchemesRouteImport } from './routes/urban.schemes'
+import { Route as UrbanLegalRouteImport } from './routes/urban.legal'
+import { Route as UrbanJobsRouteImport } from './routes/urban.jobs'
+import { Route as UrbanHealthcareRouteImport } from './routes/urban.healthcare'
+import { Route as UrbanEducationRouteImport } from './routes/urban.education'
+import { Route as UrbanAgricultureRouteImport } from './routes/urban.agriculture'
 
 const VaultRoute = VaultRouteImport.update({
   id: '/vault',
   path: '/vault',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UrbanRoute = UrbanRouteImport.update({
+  id: '/urban',
+  path: '/urban',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SettingsRoute = SettingsRouteImport.update({
@@ -58,6 +70,36 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const UrbanSchemesRoute = UrbanSchemesRouteImport.update({
+  id: '/schemes',
+  path: '/schemes',
+  getParentRoute: () => UrbanRoute,
+} as any)
+const UrbanLegalRoute = UrbanLegalRouteImport.update({
+  id: '/legal',
+  path: '/legal',
+  getParentRoute: () => UrbanRoute,
+} as any)
+const UrbanJobsRoute = UrbanJobsRouteImport.update({
+  id: '/jobs',
+  path: '/jobs',
+  getParentRoute: () => UrbanRoute,
+} as any)
+const UrbanHealthcareRoute = UrbanHealthcareRouteImport.update({
+  id: '/healthcare',
+  path: '/healthcare',
+  getParentRoute: () => UrbanRoute,
+} as any)
+const UrbanEducationRoute = UrbanEducationRouteImport.update({
+  id: '/education',
+  path: '/education',
+  getParentRoute: () => UrbanRoute,
+} as any)
+const UrbanAgricultureRoute = UrbanAgricultureRouteImport.update({
+  id: '/agriculture',
+  path: '/agriculture',
+  getParentRoute: () => UrbanRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -67,7 +109,14 @@ export interface FileRoutesByFullPath {
   '/profile': typeof ProfileRoute
   '/search': typeof SearchRoute
   '/settings': typeof SettingsRoute
+  '/urban': typeof UrbanRouteWithChildren
   '/vault': typeof VaultRoute
+  '/urban/agriculture': typeof UrbanAgricultureRoute
+  '/urban/education': typeof UrbanEducationRoute
+  '/urban/healthcare': typeof UrbanHealthcareRoute
+  '/urban/jobs': typeof UrbanJobsRoute
+  '/urban/legal': typeof UrbanLegalRoute
+  '/urban/schemes': typeof UrbanSchemesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -77,7 +126,14 @@ export interface FileRoutesByTo {
   '/profile': typeof ProfileRoute
   '/search': typeof SearchRoute
   '/settings': typeof SettingsRoute
+  '/urban': typeof UrbanRouteWithChildren
   '/vault': typeof VaultRoute
+  '/urban/agriculture': typeof UrbanAgricultureRoute
+  '/urban/education': typeof UrbanEducationRoute
+  '/urban/healthcare': typeof UrbanHealthcareRoute
+  '/urban/jobs': typeof UrbanJobsRoute
+  '/urban/legal': typeof UrbanLegalRoute
+  '/urban/schemes': typeof UrbanSchemesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -88,7 +144,14 @@ export interface FileRoutesById {
   '/profile': typeof ProfileRoute
   '/search': typeof SearchRoute
   '/settings': typeof SettingsRoute
+  '/urban': typeof UrbanRouteWithChildren
   '/vault': typeof VaultRoute
+  '/urban/agriculture': typeof UrbanAgricultureRoute
+  '/urban/education': typeof UrbanEducationRoute
+  '/urban/healthcare': typeof UrbanHealthcareRoute
+  '/urban/jobs': typeof UrbanJobsRoute
+  '/urban/legal': typeof UrbanLegalRoute
+  '/urban/schemes': typeof UrbanSchemesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -100,7 +163,14 @@ export interface FileRouteTypes {
     | '/profile'
     | '/search'
     | '/settings'
+    | '/urban'
     | '/vault'
+    | '/urban/agriculture'
+    | '/urban/education'
+    | '/urban/healthcare'
+    | '/urban/jobs'
+    | '/urban/legal'
+    | '/urban/schemes'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -110,7 +180,14 @@ export interface FileRouteTypes {
     | '/profile'
     | '/search'
     | '/settings'
+    | '/urban'
     | '/vault'
+    | '/urban/agriculture'
+    | '/urban/education'
+    | '/urban/healthcare'
+    | '/urban/jobs'
+    | '/urban/legal'
+    | '/urban/schemes'
   id:
     | '__root__'
     | '/'
@@ -120,7 +197,14 @@ export interface FileRouteTypes {
     | '/profile'
     | '/search'
     | '/settings'
+    | '/urban'
     | '/vault'
+    | '/urban/agriculture'
+    | '/urban/education'
+    | '/urban/healthcare'
+    | '/urban/jobs'
+    | '/urban/legal'
+    | '/urban/schemes'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -131,6 +215,7 @@ export interface RootRouteChildren {
   ProfileRoute: typeof ProfileRoute
   SearchRoute: typeof SearchRoute
   SettingsRoute: typeof SettingsRoute
+  UrbanRoute: typeof UrbanRouteWithChildren
   VaultRoute: typeof VaultRoute
 }
 
@@ -141,6 +226,13 @@ declare module '@tanstack/react-router' {
       path: '/vault'
       fullPath: '/vault'
       preLoaderRoute: typeof VaultRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/urban': {
+      id: '/urban'
+      path: '/urban'
+      fullPath: '/urban'
+      preLoaderRoute: typeof UrbanRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/settings': {
@@ -192,8 +284,70 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/urban/schemes': {
+      id: '/urban/schemes'
+      path: '/schemes'
+      fullPath: '/urban/schemes'
+      preLoaderRoute: typeof UrbanSchemesRouteImport
+      parentRoute: typeof UrbanRoute
+    }
+    '/urban/legal': {
+      id: '/urban/legal'
+      path: '/legal'
+      fullPath: '/urban/legal'
+      preLoaderRoute: typeof UrbanLegalRouteImport
+      parentRoute: typeof UrbanRoute
+    }
+    '/urban/jobs': {
+      id: '/urban/jobs'
+      path: '/jobs'
+      fullPath: '/urban/jobs'
+      preLoaderRoute: typeof UrbanJobsRouteImport
+      parentRoute: typeof UrbanRoute
+    }
+    '/urban/healthcare': {
+      id: '/urban/healthcare'
+      path: '/healthcare'
+      fullPath: '/urban/healthcare'
+      preLoaderRoute: typeof UrbanHealthcareRouteImport
+      parentRoute: typeof UrbanRoute
+    }
+    '/urban/education': {
+      id: '/urban/education'
+      path: '/education'
+      fullPath: '/urban/education'
+      preLoaderRoute: typeof UrbanEducationRouteImport
+      parentRoute: typeof UrbanRoute
+    }
+    '/urban/agriculture': {
+      id: '/urban/agriculture'
+      path: '/agriculture'
+      fullPath: '/urban/agriculture'
+      preLoaderRoute: typeof UrbanAgricultureRouteImport
+      parentRoute: typeof UrbanRoute
+    }
   }
 }
+
+interface UrbanRouteChildren {
+  UrbanAgricultureRoute: typeof UrbanAgricultureRoute
+  UrbanEducationRoute: typeof UrbanEducationRoute
+  UrbanHealthcareRoute: typeof UrbanHealthcareRoute
+  UrbanJobsRoute: typeof UrbanJobsRoute
+  UrbanLegalRoute: typeof UrbanLegalRoute
+  UrbanSchemesRoute: typeof UrbanSchemesRoute
+}
+
+const UrbanRouteChildren: UrbanRouteChildren = {
+  UrbanAgricultureRoute: UrbanAgricultureRoute,
+  UrbanEducationRoute: UrbanEducationRoute,
+  UrbanHealthcareRoute: UrbanHealthcareRoute,
+  UrbanJobsRoute: UrbanJobsRoute,
+  UrbanLegalRoute: UrbanLegalRoute,
+  UrbanSchemesRoute: UrbanSchemesRoute,
+}
+
+const UrbanRouteWithChildren = UrbanRoute._addFileChildren(UrbanRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
@@ -203,6 +357,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProfileRoute: ProfileRoute,
   SearchRoute: SearchRoute,
   SettingsRoute: SettingsRoute,
+  UrbanRoute: UrbanRouteWithChildren,
   VaultRoute: VaultRoute,
 }
 export const routeTree = rootRouteImport
